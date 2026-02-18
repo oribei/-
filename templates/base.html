@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>業務管理システム</title>
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 0; background: #f5f7fb; color: #1e293b; }
+    header { background: #0f172a; color: white; padding: 14px 20px; }
+    nav a { color: #cbd5e1; margin-right: 16px; text-decoration: none; }
+    nav a:hover { color: white; }
+    main { max-width: 1080px; margin: 20px auto; padding: 0 16px; }
+    .card { background: white; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 12px; }
+    .kpi { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 12px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #e2e8f0; }
+    input, select, textarea, button { width: 100%; padding: 8px; margin-top: 4px; margin-bottom: 10px; }
+    .row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .error { color: #b91c1c; font-weight: 700; }
+    .badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 12px; }
+    .todo { background: #fee2e2; }
+    .doing { background: #fef9c3; }
+    .done { background: #dcfce7; }
+  </style>
+</head>
+<body>
+  <header>
+    <h2>業務管理システム</h2>
+    <nav>
+      <a href="{{ url_for('dashboard') }}">ダッシュボード</a>
+      <a href="{{ url_for('projects') }}">プロジェクト</a>
+      <a href="{{ url_for('tasks') }}">タスク</a>
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

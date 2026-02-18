@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>プロジェクト登録</h3>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    <label>プロジェクト名</label>
+    <input type="text" name="name" placeholder="例: A社向け導入案件" />
+    <button type="submit">登録する</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>プロジェクト一覧</h3>
+  <table>
+    <thead><tr><th>ID</th><th>名称</th><th>作成日時</th></tr></thead>
+    <tbody>
+      {% for project in projects %}
+      <tr><td>{{ project.id }}</td><td>{{ project.name }}</td><td>{{ project.created_at }}</td></tr>
+      {% else %}
+      <tr><td colspan="3">プロジェクトはまだありません。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
