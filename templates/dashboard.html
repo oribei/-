@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>ダッシュボード</h3>
+  <div class="grid">
+    <div class="kpi"><strong>プロジェクト</strong><br>{{ stats.projects }}</div>
+    <div class="kpi"><strong>タスク総数</strong><br>{{ stats.tasks }}</div>
+    <div class="kpi"><strong>未着手</strong><br>{{ stats.todo }}</div>
+    <div class="kpi"><strong>進行中</strong><br>{{ stats.doing }}</div>
+    <div class="kpi"><strong>完了</strong><br>{{ stats.done }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3>最新タスク</h3>
+  <table>
+    <thead>
+      <tr><th>タイトル</th><th>プロジェクト</th><th>担当者</th><th>期日</th><th>状態</th></tr>
+    </thead>
+    <tbody>
+      {% for task in latest_tasks %}
+      <tr>
+        <td>{{ task.title }}</td>
+        <td>{{ task.project_name or '-' }}</td>
+        <td>{{ task.assignee or '-' }}</td>
+        <td>{{ task.due_date or '-' }}</td>
+        <td><span class="badge {{ task.status }}">{{ status_labels[task.status] }}</span></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5">タスクはまだありません。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

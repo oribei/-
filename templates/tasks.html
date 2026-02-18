@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>タスク登録</h3>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post">
+    <div class="row">
+      <div>
+        <label>タイトル（必須）</label>
+        <input type="text" name="title" />
+      </div>
+      <div>
+        <label>担当者</label>
+        <input type="text" name="assignee" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>プロジェクト</label>
+        <select name="project_id">
+          <option value="">未設定</option>
+          {% for project in projects %}
+          <option value="{{ project.id }}">{{ project.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>期日</label>
+        <input type="date" name="due_date" />
+      </div>
+    </div>
+    <label>詳細</label>
+    <textarea name="description" rows="3"></textarea>
+
+    <label>状態</label>
+    <select name="status">
+      {% for key, label in status_labels.items() %}
+      <option value="{{ key }}">{{ label }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">登録する</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>タスク一覧</h3>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>タイトル</th><th>プロジェクト</th><th>担当</th><th>期日</th><th>状態</th><th>更新</th></tr>
+    </thead>
+    <tbody>
+      {% for task in tasks %}
+      <tr>
+        <td>{{ task.id }}</td>
+        <td>{{ task.title }}</td>
+        <td>{{ task.project_name or '-' }}</td>
+        <td>{{ task.assignee or '-' }}</td>
+        <td>{{ task.due_date or '-' }}</td>
+        <td><span class="badge {{ task.status }}">{{ status_labels[task.status] }}</span></td>
+        <td>
+          <form method="post" action="{{ url_for('update_task_status', task_id=task.id) }}">
+            <select name="status">
+              {% for key, label in status_labels.items() %}
+              <option value="{{ key }}" {% if key == task.status %}selected{% endif %}>{{ label }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit">更新</button>
+          </form>
+        </td>
+      </tr>
+      {% else %}
+      <tr><td colspan="7">タスクはまだありません。</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
