@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code — できること完全ガイド</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <nav class="nav">
+      <span class="nav-logo">Claude Code</span>
+      <ul class="nav-links">
+        <li><a href="#features">機能</a></li>
+        <li><a href="#usecases">ユースケース</a></li>
+        <li><a href="#integrations">連携</a></li>
+        <li><a href="#howto">使い方</a></li>
+      </ul>
+    </nav>
+    <div class="hero-content">
+      <div class="hero-badge">Anthropic 公式 CLI</div>
+      <h1 class="hero-title">Claude Code<br /><span class="accent">できること</span>完全ガイド</h1>
+      <p class="hero-desc">
+        ターミナルから直接使えるAIコーディングエージェント。<br />
+        コードを書き、バグを直し、リポジトリ全体を理解する。
+      </p>
+      <div class="hero-cta">
+        <a href="#features" class="btn btn-primary">機能を見る</a>
+        <a href="#howto" class="btn btn-secondary">使い方を見る</a>
+      </div>
+    </div>
+    <div class="hero-terminal">
+      <div class="terminal-bar">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-title">Terminal</span>
+      </div>
+      <div class="terminal-body">
+        <div class="terminal-line"><span class="prompt">$</span> claude</div>
+        <div class="terminal-line output">Claude Code v1.x — Anthropic</div>
+        <div class="terminal-line output dim">&gt; バグを直してテストを書いて</div>
+        <div class="terminal-line output accent-green">✓ src/auth.ts を解析中...</div>
+        <div class="terminal-line output accent-green">✓ 問題を特定しました</div>
+        <div class="terminal-line output accent-green">✓ 修正を適用しました</div>
+        <div class="terminal-line output accent-green">✓ テストを追加しました</div>
+        <div class="terminal-line output">完了。3ファイルを変更しました。</div>
+        <div class="terminal-cursor"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Stats -->
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-number">200K</div>
+        <div class="stat-label">コンテキストウィンドウ</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">IDE</div>
+        <div class="stat-label">VS Code / JetBrains 対応</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">MCP</div>
+        <div class="stat-label">外部ツール連携</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">Git</div>
+        <div class="stat-label">ネイティブ統合</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">主な機能</h2>
+        <p class="section-desc">Claude Code はターミナル・IDE・Webから使える強力なコーディングエージェントです</p>
+      </div>
+      <div class="features-grid">
+
+        <div class="feature-card feature-card--large">
+          <div class="feature-icon">&#128196;</div>
+          <h3>コードの読み書き・編集</h3>
+          <p>ファイルの作成・編集・削除をAIが直接実行。複数ファイルにまたがる変更も一度に対応します。</p>
+          <ul class="feature-list">
+            <li>新機能の実装</li>
+            <li>バグの修正</li>
+            <li>リファクタリング</li>
+            <li>テストコードの生成</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&#128269;</div>
+          <h3>コードベースの理解</h3>
+          <p>リポジトリ全体を検索・解析し、アーキテクチャや依存関係を把握した上で回答します。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&#9881;</div>
+          <h3>コマンド実行</h3>
+          <p>テスト・ビルド・リント・スクリプトをターミナルから自動実行。エラーがあれば自己修正します。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&#128336;</div>
+          <h3>Git 操作</h3>
+          <p>コミット・PR作成・マージコンフリクト解消など、Gitワークフローをまるごと支援します。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&#128203;</div>
+          <h3>スラッシュコマンド</h3>
+          <p>/help、/clear、/review など豊富なスラッシュコマンドで作業を効率化できます。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&#128272;</div>
+          <h3>権限モード</h3>
+          <p>自動承認・確認あり・読み取り専用など、安全レベルに合わせた権限設定が可能です。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&#128203;</div>
+          <h3>CLAUDE.md</h3>
+          <p>プロジェクトのルール・慣例をCLAUDE.mdに記述すれば、AIが毎回読み込んで従います。</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">&#128202;</div>
+          <h3>マルチエージェント</h3>
+          <p>複数のClaudeインスタンスがオーケストレーター・サブエージェントとして並列で作業できます。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Use Cases -->
+  <section id="usecases" class="section section--dark">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">ユースケース</h2>
+        <p class="section-desc">日々の開発タスクから複雑な自動化まで幅広く対応</p>
+      </div>
+      <div class="usecases-grid">
+
+        <div class="usecase-card">
+          <div class="usecase-number">01</div>
+          <h3>新機能開発</h3>
+          <p>「ユーザー認証機能を追加して」と伝えるだけで、必要なファイルを作成・修正し、テストまで書きます。</p>
+          <div class="usecase-tag">実装</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-number">02</div>
+          <h3>バグ調査・修正</h3>
+          <p>エラーログやスタックトレースを貼り付けると、原因を特定して修正案を実行します。</p>
+          <div class="usecase-tag">デバッグ</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-number">03</div>
+          <h3>コードレビュー支援</h3>
+          <p>PRの差分を解析し、セキュリティ上の問題・バグ・改善点を詳細にフィードバックします。</p>
+          <div class="usecase-tag">レビュー</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-number">04</div>
+          <h3>レガシーコードの理解</h3>
+          <p>初めて触るコードベースでも、構造・ロジック・依存関係を素早く解説します。</p>
+          <div class="usecase-tag">解析</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-number">05</div>
+          <h3>テスト自動生成</h3>
+          <p>既存コードに対するユニットテスト・統合テストを自動生成し、カバレッジを向上させます。</p>
+          <div class="usecase-tag">テスト</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-number">06</div>
+          <h3>ドキュメント生成</h3>
+          <p>コードから README・API仕様・インラインコメントを自動生成します。</p>
+          <div class="usecase-tag">ドキュメント</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-number">07</div>
+          <h3>CI/CD 自動化</h3>
+          <p>GitHub Actions・CircleCIなどのワークフローをセットアップ・デバッグします。</p>
+          <div class="usecase-tag">自動化</div>
+        </div>
+
+        <div class="usecase-card">
+          <div class="usecase-number">08</div>
+          <h3>大規模リファクタリング</h3>
+          <p>クラス名変更・アーキテクチャ変更など、リポジトリ全体に及ぶ変更を安全に実行します。</p>
+          <div class="usecase-tag">リファクタ</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrations -->
+  <section id="integrations" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">連携・拡張</h2>
+        <p class="section-desc">あらゆる開発環境とシームレスに統合</p>
+      </div>
+      <div class="integrations-grid">
+
+        <div class="integration-card">
+          <div class="integration-logo">&#128187;</div>
+          <h3>VS Code</h3>
+          <p>拡張機能でIDE内から直接Claude Codeを操作。エディタとターミナルが一体化。</p>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">&#9881;</div>
+          <h3>JetBrains IDE</h3>
+          <p>IntelliJ・PyCharm・WebStormなどJetBrains系IDEにプラグインで統合。</p>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">&#128279;</div>
+          <h3>MCP サーバー</h3>
+          <p>Model Context Protocol で外部ツール・データソース・APIを自由に拡張できます。</p>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">&#128008;</div>
+          <h3>GitHub</h3>
+          <p>Issue・PR・コメントをAIが読み取り、コードの修正からマージまで一貫して対応。</p>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">&#9749;</div>
+          <h3>カスタムフック</h3>
+          <p>ツール実行前後にシェルコマンドを自動実行するフック機能で、ワークフローを自動化。</p>
+        </div>
+
+        <div class="integration-card">
+          <div class="integration-logo">&#128736;</div>
+          <h3>Agent SDK</h3>
+          <p>Claude Code をライブラリとして組み込み、カスタムエージェントを構築できます。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- How to use -->
+  <section id="howto" class="section section--dark">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">使い方</h2>
+        <p class="section-desc">すぐに始められるシンプルなセットアップ</p>
+      </div>
+      <div class="steps">
+
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>インストール</h3>
+            <div class="code-block">
+              <pre><code>npm install -g @anthropic-ai/claude-code</code></pre>
+            </div>
+            <p>Node.js 18以上が必要です。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>プロジェクトディレクトリで起動</h3>
+            <div class="code-block">
+              <pre><code>cd your-project
+claude</code></pre>
+            </div>
+            <p>初回起動時にAnthropicアカウントへのログインが求められます。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>自然言語で指示するだけ</h3>
+            <div class="code-block">
+              <pre><code>&gt; このAPIにレート制限を追加して
+&gt; テストが失敗している原因を調べて
+&gt; READMEを日本語で書いて</code></pre>
+            </div>
+            <p>あとはClaude Codeがコードを読み・書き・実行します。</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>便利なスラッシュコマンド</h3>
+            <div class="code-block">
+              <pre><code>/help          — ヘルプを表示
+/review        — コードレビューを実行
+/init          — CLAUDE.md を生成
+/clear         — 会話をリセット
+/compact       — コンテキストを圧縮</code></pre>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Modes -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">実行モード</h2>
+        <p class="section-desc">用途に合わせた柔軟な動作モード</p>
+      </div>
+      <div class="modes-grid">
+        <div class="mode-card">
+          <div class="mode-icon interactive">&#128172;</div>
+          <h3>インタラクティブ</h3>
+          <p>通常の対話形式。確認しながら進めるので安全。</p>
+          <code>claude</code>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon oneshot">&#9889;</div>
+          <h3>ワンショット</h3>
+          <p>1回の指示で完結。スクリプトやCI組み込みに最適。</p>
+          <code>claude -p "..."</code>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon pipe">&#128260;</div>
+          <h3>パイプ連携</h3>
+          <p>標準入力からコードを渡して自動処理。</p>
+          <code>cat file.ts | claude -p "..."</code>
+        </div>
+        <div class="mode-card">
+          <div class="mode-icon headless">&#129302;</div>
+          <h3>ヘッドレス</h3>
+          <p>自動承認モードで完全自律動作。Agentとして組み込み可。</p>
+          <code>claude --dangerously-skip-permissions</code>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <span class="footer-logo">Claude Code</span>
+          <p>Anthropic が開発するAIコーディングエージェント</p>
+        </div>
+        <div class="footer-links">
+          <a href="https://docs.anthropic.com/claude/docs/claude-code" target="_blank" rel="noopener">公式ドキュメント</a>
+          <a href="https://github.com/anthropics/claude-code" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://claude.ai/code" target="_blank" rel="noopener">Web版</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 Anthropic. Claude Code は Anthropic の製品です。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
